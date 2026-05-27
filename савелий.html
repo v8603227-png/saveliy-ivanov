@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Савелий и Ольга · Семейные суперсилы</title>
+    <!-- Google Fonts: крупный, дружелюбный шрифт -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (свободные иконки) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #FEF5E7;  /* тёплый кремово-песочный фон */
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            line-height: 1.4;
+            color: #3E2C1F;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            /* тёплый градиент для глубины */
+            background-image: radial-gradient(circle at 10% 20%, rgba(255, 225, 180, 0.4) 0%, rgba(253, 235, 210, 0.6) 100%);
+        }
+
+        /* крупный шрифт везде, отзывчивый rem */
+        html {
+            font-size: 18px; /* база для крупного текста */
+        }
+
+        @media (max-width: 680px) {
+            html {
+                font-size: 16px; /* остаётся крупным, но адаптивно */
+            }
+            body {
+                padding: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            html {
+                font-size: 15px;
+            }
+        }
+
+        /* главный контейнер */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* заголовок страницы */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #C1793B, #E09D5E);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 12px rgba(160, 100, 40, 0.1);
+        }
+
+        .hero-tagline {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #B46F3A;
+            background: rgba(255, 241, 220, 0.7);
+            display: inline-block;
+            padding: 0.4rem 1.4rem;
+            border-radius: 60px;
+            backdrop-filter: blur(2px);
+            margin-top: 0.5rem;
+        }
+
+        /* карточки в сетке */
+        .family-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2.2rem;
+            margin-bottom: 3.5rem;
+        }
+
+        /* карточка героя (ребёнок / родитель) */
+        .card {
+            background: #FFFCF5;
+            border-radius: 3rem;
+            padding: 2rem 1.8rem 2.2rem 1.8rem;
+            box-shadow: 0 20px 35px -12px rgba(100, 60, 20, 0.2), 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.25s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255, 215, 160, 0.6);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 28px 38px -14px rgba(90, 55, 25, 0.25);
+            border-color: #F7CD9C;
+        }
+
+        /* иконка / аватар */
+        .avatar {
+            font-size: 4.2rem;
+            background: #FFF1E2;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 1.3rem;
+            box-shadow: 0 8px 14px rgba(0,0,0,0.05);
+            color: #C97E3A;
+        }
+
+        .card h2 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #7B4A2A;
+            margin-bottom: 0.2rem;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .card h2 .name {
+            color: #A95E2C;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #FDE5C2;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #B1622C;
+            vertical-align: middle;
+            margin-left: 0.5rem;
+        }
+
+        .info-line {
+            font-size: 1.3rem;
+            margin: 0.8rem 0 0.5rem 0;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            border-bottom: 2px dotted #FFE1B3;
+            padding-bottom: 0.7rem;
+        }
+
+        .info-line i {
+            width: 1.8rem;
+            color: #E5A156;
+            font-size: 1.5rem;
+        }
+
+        .highlight-text {
+            font-size: 1.45rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #F1D5A6, #FFE5C2);
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 60px;
+            color: #7B431F;
+            margin: 0.5rem 0 0.2rem;
+        }
+
+        .dream-power {
+            background: #FFF6EA;
+            border-radius: 2rem;
+            padding: 1rem 1.2rem;
+            margin-top: 1rem;
+            border-left: 6px solid #F3BA7A;
+        }
+
+        .dream-power p {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin: 0.25rem 0;
+            color: #50361F;
+        }
+
+        .dream-power strong {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #BC6F2C;
+        }
+
+        .superpower-icon {
+            font-size: 1.9rem;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        /* мотивирующая секция */
+        .together-section {
+            background: rgba(250, 235, 210, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 2.5rem;
+            padding: 1.8rem 2rem;
+            text-align: center;
+            max-width: 850px;
+            margin: 1.5rem auto 0 auto;
+            border: 1px solid #FFDEB5;
+        }
+
+        .together-section p {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #794F28;
+        }
+
+        .together-section i {
+            font-size: 1.8rem;
+            margin: 0 0.3rem;
+            color: #DE9D5C;
+        }
+
+        .small-footer {
+            text-align: center;
+            margin-top: 3.5rem;
+            font-size: 1rem;
+            color: #B9895A;
+            border-top: 1px solid #FFE2BC;
+            padding-top: 2rem;
+        }
+
+        /* элементы для крупного акцента */
+        @media (max-width: 650px) {
+            .card h2 {
+                font-size: 1.9rem;
+            }
+            .info-line {
+                font-size: 1.2rem;
+            }
+            .dream-power p, .dream-power strong {
+                font-size: 1.1rem;
+            }
+            .together-section p {
+                font-size: 1.3rem;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            .hero-tagline {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* доступность и крупный текст на всех элементах */
+        .card .description {
+            font-size: 1.1rem;
+            line-height: 1.45;
+            color: #4F3822;
+            margin-top: 0.3rem;
+        }
+
+        .card .description i {
+            color: #DE9D5C;
+        }
+
+        button, a, .card {
+            cursor: default;
+        }
+
+        /* особая кнопка-настроение */
+        .spark {
+            font-size: 1.35rem;
+            font-weight: 500;
+        }
+
+        .fa-heart {
+            animation: gentleBeat 1.6s infinite;
+        }
+
+        @keyframes gentleBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>✨ Савелий & Ольга ✨</h1>
+        <div class="hero-tagline">
+            <i class="fas fa-star-of-life"></i> мечта лечить · <i class="fas fa-wrench"></i> суперсила чинить
+        </div>
+    </div>
+
+    <div class="family-grid">
+        <!-- КАРТОЧКА РЕБЁНКА: САВЕЛИЙ -->
+        <div class="card">
+            <div class="avatar">
+                <i class="fas fa-child"></i>
+            </div>
+            <h2>
+                <span class="name">Савелий</span>
+                <span class="badge"><i class="fas fa-birthday-cake"></i> 8 лет</span>
+            </h2>
+            <div class="info-line">
+                <i class="fas fa-graduation-cap"></i>
+                <span>маленький герой с большим сердцем</span>
+            </div>
+            <div class="dream-power">
+                <p><i class="fas fa-stethoscope superpower-icon"></i> <strong>🌟 Мечта 🌟</strong></p>
+                <p style="font-size: 1.5rem; font-weight: 800; line-height: 1.2;">«Хочу стать врачом!»</p>
+                <p class="description" style="margin-top: 0.75rem;">
+                    <i class="fas fa-heartbeat" style="margin-right: 6px;"></i> 
+                    Савелий с ранних лет хочет помогать людям, лечить детей и взрослых, 
+                    дарить здоровье и улыбки. Каждый день он узнаёт что-то новое о теле человека 
+                    и с радостью играет в «доктора».
+                </p>
+            </div>
+            <div class="description" style="margin-top: 1rem; background: #FFF5E9; padding: 0.8rem; border-radius: 1.2rem;">
+                <i class="fas fa-brain"></i> <strong>Любознательный, добрый и целеустремлённый</strong> — он верит, что его мечта обязательно сбудется!
+            </div>
+        </div>
+
+        <!-- КАРТОЧКА РОДИТЕЛЯ: ОЛЬГА (суперспособность: чинить всё) -->
+        <div class="card">
+            <div class="avatar" style="background: #FDECD9;">
+                <i class="fas fa-mother-child"></i>
+            </div>
+            <h2>
+                <span class="name">Ольга</span>
+                <span class="badge"><i class="fas fa-crown"></i> супермама</span>
+            </h2>
+            <div class="info-line">
+                <i class="fas fa-tools"></i>
+                <span>талант: чинить абсолютно всё</span>
+            </div>
+            <div class="dream-power">
+                <p><i class="fas fa-magic superpower-icon"></i> <strong>⚡ СУПЕРСПОСОБНОСТЬ ⚡</strong></p>
+                <p style="font-size: 1.55rem; font-weight: 800; line-height: 1.2;">🔧 ЧИНИТЬ ВСЁ 🔧</p>
+                <p class="description" style="margin-top: 0.75rem;">
+                    <i class="fas fa-plug"></i> От сломанной игрушки до сложной техники — 
+                    Ольга способна починить абсолютно любую вещь. Её золотые руки и изобретательный ум 
+                    превращают поломки в новые возможности.
+                </p>
+            </div>
+            <div class="description" style="margin-top: 1rem; background: #FFF5E9; padding: 0.8rem; border-radius: 1.2rem;">
+                <i class="fas fa-microchip"></i> <strong>Мастер-универсал</strong> — может починить даже самое сложное, 
+                а ещё учит Савелия, что с заботой и усердием можно "починить" любую ситуацию.
+            </div>
+        </div>
+    </div>
+
+    <!-- тёплый блок о семейной связи и взаимоподдержке -->
+    <div class="together-section">
+        <p>
+            <i class="fas fa-hand-sparkles"></i> 
+            Савелий мечтает лечить, а мама Ольга чинит всё на свете — 
+            вместе они делают мир добрее и надёжнее! 
+            <i class="fas fa-heart" style="color:#E58C4A;"></i>
+        </p>
+        <div style="margin-top: 0.8rem; font-size: 1.2rem; font-weight: 500;">
+            <i class="fas fa-quote-left"></i> Мама верит в Савелия, а Савелий вдохновляется маминой суперсилой.
+        </div>
+    </div>
+
+    <div class="small-footer">
+        <i class="fas fa-feather-alt"></i> Семья, где мечты сбываются, а поломки исчезают  <i class="fas fa-wrench"></i> · <i class="fas fa-heart" style="animation: none; display: inline-block;"></i> Савелий & Ольга
+    </div>
+</div>
+</body>
+</html>
